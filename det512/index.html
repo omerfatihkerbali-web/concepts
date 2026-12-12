@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>512 Detail — Redesign Concept</title>
+<meta name="description" content="Unofficial redesign concept for 512 Detail, Kyle, TX.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#08090b; --ink-2:#111317; --line:rgba(255,255,255,.12);
+  --paper:#eef0f2; --mute:#8b919a; --blue:#2f8fe0; --blue-2:#7cc0ff;
+  --wide:"Archivo",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--ink)}
+body{background:var(--ink);color:var(--paper);font-family:var(--wide);font-variation-settings:"wdth" 100;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.wide{font-variation-settings:"wdth" 125;text-transform:uppercase;letter-spacing:-.01em;line-height:.9;font-weight:800}
+
+/* loader */
+#loader{position:fixed;inset:0;z-index:100;background:var(--ink);display:flex;align-items:flex-end;justify-content:space-between;padding:32px;transition:opacity .6s}
+#loader .count{font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(64px,14vw,200px);line-height:.8}
+#loader.done{opacity:0;pointer-events:none}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 32px;mix-blend-mode:difference}
+.brand{font-variation-settings:"wdth" 125;font-weight:800;font-size:18px;letter-spacing:.02em}
+.brand span{color:var(--blue-2)}
+nav .links{display:flex;gap:28px}
+nav .cta{border:1px solid var(--paper);padding:10px 18px;border-radius:99px}
+@media(max-width:760px){nav .links{display:none}nav{padding:16px}}
+
+/* hero scrub */
+#hero{height:420vh;position:relative}
+#hero .stage{position:sticky;top:0;height:100vh;overflow:hidden}
+#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero .shade{position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 100%,rgba(8,9,11,.9) 10%,transparent 60%),linear-gradient(to bottom,rgba(8,9,11,.55),transparent 30%)}
+#hero .h-copy{position:absolute;left:32px;right:32px;bottom:48px}
+#hero h1{font-size:clamp(54px,12.5vw,210px)}
+#hero h1 .line{display:block;overflow:hidden}
+#hero .sub{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:28px;flex-wrap:wrap}
+#hero .sub p{max-width:440px;color:#c7ccd3;font-size:17px;line-height:1.5}
+.badge{display:flex;gap:14px;align-items:center}
+.stars{color:#f5c542;letter-spacing:2px}
+#hero .chapters{position:absolute;top:50%;right:32px;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;text-align:right}
+#hero .chapters div{opacity:.3;transition:opacity .3s}
+#hero .chapters div.on{opacity:1;color:var(--blue-2)}
+#hero .callout{position:absolute;bottom:56px;left:32px;max-width:520px;opacity:0}
+#hero .callout b{display:block;font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(40px,5.5vw,84px);line-height:.92;text-transform:uppercase;margin-bottom:16px}
+#hero .callout p{color:#d5d9de;font-size:18px;line-height:1.5;max-width:420px}
+@media(max-width:760px){#hero .chapters{display:none}#hero .h-copy{left:16px;right:16px;bottom:76px}#hero .callout{left:16px;right:16px;bottom:76px}.card h3{font-size:26px}.card{height:64vh}}
+
+/* statement */
+#statement{padding:22vh 32px;max-width:1300px}
+#statement p{font-size:clamp(30px,4.6vw,68px);line-height:1.08;font-weight:500;letter-spacing:-.02em}
+#statement .word{opacity:.14}
+#statement .meta{display:flex;gap:48px;margin-top:64px;flex-wrap:wrap}
+#statement .meta div b{display:block;font-variation-settings:"wdth" 125;font-size:clamp(44px,6vw,88px);font-weight:800}
+@media(max-width:760px){#statement{padding:16vh 16px}}
+
+/* services horizontal */
+#services{position:relative;height:100vh;overflow:hidden}
+#services .track{display:flex;gap:24px;height:100%;align-items:center;padding:0 32px;width:max-content}
+#services .intro{width:min(520px,80vw);flex-shrink:0;padding-right:40px}
+#services .intro h2{font-size:clamp(40px,5.4vw,88px)}
+#services .intro p{color:#aab0b8;margin-top:24px;line-height:1.6}
+.card{position:relative;width:min(440px,78vw);height:68vh;flex-shrink:0;border-radius:6px;overflow:hidden;background:var(--ink-2)}
+.card img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);filter:saturate(.9)}
+.card .info{position:absolute;inset:auto 0 0 0;padding:24px;background:linear-gradient(transparent,rgba(8,9,11,.92) 45%)}
+.card .num{color:var(--blue-2)}
+.card h3{font-variation-settings:"wdth" 118;font-size:30px;text-transform:uppercase;margin:8px 0 10px;line-height:.95}
+.card p{color:#c2c7ce;font-size:15px;line-height:1.5}
+
+/* video reveal */
+#correction{height:200vh;position:relative}
+#correction .stage{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+#correction video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(30% 30% 30% 30% round 8px)}
+#correction .stage::after{content:"";position:absolute;inset:0;background:rgba(8,9,11,.45);pointer-events:none}
+#correction .txt{position:relative;z-index:1;text-align:center;padding:0 16px;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+#correction h2{font-size:clamp(46px,10vw,170px)}
+
+/* gallery */
+#work{padding:20vh 32px 10vh}
+#work .head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px;margin-bottom:56px}
+#work h2{font-size:clamp(48px,8vw,130px)}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.shot{overflow:hidden;border-radius:6px;position:relative}
+.shot img{width:100%;height:118%;object-fit:cover}
+.shot figcaption{position:absolute;left:14px;bottom:12px;background:rgba(8,9,11,.7);backdrop-filter:blur(6px);padding:6px 10px;border-radius:4px}
+.s1{grid-column:1/8;aspect-ratio:16/10}.s2{grid-column:8/13;aspect-ratio:4/5;margin-top:120px}
+.s3{grid-column:2/6;aspect-ratio:4/5}.s4{grid-column:6/13;aspect-ratio:16/10;margin-top:80px}
+.s5{grid-column:1/7;aspect-ratio:4/3}.s6{grid-column:7/12;aspect-ratio:4/3;margin-top:-60px}
+@media(max-width:760px){#work{padding:14vh 16px 8vh}.grid>*{grid-column:1/-1!important;margin-top:0!important}}
+
+/* process */
+#process{position:relative;height:500vh}
+#process .stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 32px;gap:40px}
+#process .big{font-variation-settings:"wdth" 125;font-weight:800;font-size:clamp(120px,26vw,420px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--blue)}
+#process .steps{position:relative;height:260px}
+#process .step{position:absolute;inset:0;opacity:0}
+#process .step h3{font-variation-settings:"wdth" 125;text-transform:uppercase;font-size:clamp(36px,4.4vw,64px);margin:14px 0 18px}
+#process .step p{color:#b8bec6;font-size:18px;line-height:1.55;max-width:460px}
+#process .bar{position:absolute;left:32px;right:32px;bottom:40px;height:1px;background:var(--line)}
+#process .bar i{display:block;height:100%;width:0;background:var(--blue-2)}
+@media(max-width:760px){#process .stage{grid-template-columns:1fr;padding:0 16px;align-content:center}#process .bar{left:16px;right:16px}}
+
+/* reviews */
+#reviews{padding:18vh 0;overflow:hidden}
+#reviews .head{padding:0 32px;margin-bottom:56px}
+#reviews h2{font-size:clamp(44px,7vw,110px)}
+.rv-row{display:flex;gap:20px;width:max-content;padding-left:32px}
+.rv{width:min(460px,82vw);background:var(--ink-2);border:1px solid var(--line);border-radius:8px;padding:28px;flex-shrink:0;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.rv q{font-size:19px;line-height:1.5;quotes:none}
+.rv .who{display:flex;justify-content:space-between;align-items:center}
+
+/* areas marquee */
+.marquee{border-block:1px solid var(--line);padding:26px 0;overflow:hidden;white-space:nowrap}
+.marquee .inner{display:inline-block;font-variation-settings:"wdth" 125;font-weight:800;text-transform:uppercase;font-size:clamp(28px,4vw,56px)}
+.marquee .inner span{color:var(--blue);margin:0 .4em}
+
+/* quote */
+#quote{padding:20vh 32px;display:grid;grid-template-columns:1.1fr 1fr;gap:64px;align-items:start}
+#quote h2{font-size:clamp(52px,8.5vw,150px)}
+#quote .phone{display:inline-block;margin-top:32px;font-variation-settings:"wdth" 125;font-weight:700;font-size:clamp(28px,3.4vw,48px);border-bottom:2px solid var(--blue)}
+form{display:grid;gap:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{border:1px solid var(--line);border-radius:99px;padding:10px 16px;cursor:pointer;font-size:14px;transition:.2s}
+.opts input{display:none}
+.opts input:checked+span{color:var(--ink)}
+.opts label:has(input:checked){background:var(--paper);color:var(--ink)}
+form input[type=text],form input[type=tel],form input[type=email]{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--paper);font:inherit;font-size:18px;padding:14px 0;outline:none}
+form input:focus{border-color:var(--blue-2)}
+form button{margin-top:12px;background:var(--blue);color:#fff;border:0;border-radius:99px;padding:20px;font:inherit;font-weight:700;font-size:16px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;transition:transform .2s}
+form button:hover{transform:translateY(-2px)}
+@media(max-width:860px){#quote{grid-template-columns:1fr;padding:14vh 16px}}
+
+footer{padding:40px 32px 60px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--mute)}
+.concept{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:rgba(17,19,23,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:9px 16px;color:#c7ccd3;white-space:nowrap}
+@media(max-width:520px){.concept{font-size:10px}}
+@media (prefers-reduced-motion:reduce){#hero{height:100vh}#process{height:auto}#process .stage{position:relative}#process .step{position:relative;opacity:1;margin-bottom:40px}#process .steps{height:auto}}
+:root{--blue:#dc2626;--blue-2:#fee2e2}</style>
+</head>
+<body>
+
+<div id="loader"><div class="mono">512 Detail · Kyle</div><div class="count" id="count">0</div></div>
+
+<nav>
+  <a class="brand" href="#">512 <span>DETAIL</span></a>
+  <div class="links mono"><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#reviews">Reviews</a></div>
+  <a class="cta mono" href="#quote">Free quote</a>
+</nav>
+
+<section id="hero">
+  <div class="stage">
+    <canvas id="seq"></canvas>
+    <div class="shade"></div>
+    <div class="callout" id="c1"><b>All-day attention</b><p>Your vehicle is the priority for the day, not one of many.</p></div>
+    <div class="callout" id="c2"><b>Certified Pro Detailer</b><p>CPD member, with a take-home care kit so the results last beyond the driveway.</p></div>
+    <div class="chapters mono"><div data-i="0">01 Protect</div><div data-i="1">02 Coat</div><div data-i="2">03 Shine</div></div>
+    <div class="h-copy">
+      <h1 class="wide" style="font-size:clamp(34px,12.50vw,210px)"><span class="line">Like a</span><span class="line">mirror.</span></h1>
+      <div class="sub">
+        <p>Paint correction, ceramic coatings and full-day details for people who love their vehicles. Kyle, Texas and beyond.</p>
+        <div class="badge"><span class="stars">★★★★★</span><span class="mono">5.0 · 39 Google reviews</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="statement">
+  <p class="split">A 1970 AAR Cuda. Two older Mustangs that took first place at a Ford show. Three Ram trucks with trophies in their class. Brandt gives every one of them the whole day.</p>
+  <div class="meta"><div><b data-count="39">0</b><span class="mono">Google reviews</span></div>
+    <div><b>5.0</b><span class="mono">Google rating</span></div>
+    <div><b data-count="512">0</b><span class="mono">Dollar Vehicle Reset</span></div></div>
+</section>
+
+<section id="services">
+  <div class="track">
+    <div class="intro">
+      <div class="mono" style="color:var(--blue-2)">What we do</div>
+      <h2 class="wide" style="font-size:clamp(34px,5.40vw,88px)">Pick your service.</h2>
+      <p>Transparent pricing upfront. Drop off the night before or the morning of, and we can help with a ride.</p>
+    </div>
+    <article class="card"><img src="img/g16.jpg" alt="Brandt machine polishing a car"><div class="info"><span class="num mono">01</span><h3>The Vehicle Reset</h3><p>Our signature all-day detail, built around your vehicle&#x27;s condition. Take-home care kit included. From $512.</p></div></article>
+    <article class="card"><img src="img/g17.jpg" alt="Polishing a blue hood"><div class="info"><span class="num mono">02</span><h3>Paint Correction</h3><p>Removes swirls and clear coat imperfections to bring back depth, clarity and value.</p></div></article>
+    <article class="card"><img src="img/g13.jpg" alt="Black widebody with glossy coated paint"><div class="info"><span class="num mono">03</span><h3>Ceramic Coating</h3><p>Long-lasting gloss and a hydrophobic layer, with care instructions so it lasts.</p></div></article>
+    <article class="card"><img src="img/g21.jpg" alt="Clean light interior"><div class="info"><span class="num mono">04</span><h3>Interior &amp; Exterior</h3><p>Detailed interior and exterior care, in the shop or with our mobile unit across Central Texas.</p></div></article>
+  </div>
+</section>
+
+<section id="correction">
+  <div class="stage">
+    <video src="../_shared/buff.mp4" muted loop playsinline autoplay preload="auto"></video>
+    <div class="txt"><div class="mono">Kyle, Texas</div><h2 class="wide" style="font-size:clamp(34px,10.00vw,170px)">Every<br>detail.</h2></div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="head"><h2 class="wide">Recent<br>work</h2><span class="mono">Recent work</span></div>
+  <div class="grid"><figure class="shot s1"><img src="img/g15.jpg" alt="Orange classic"><figcaption class="mono">Orange classic</figcaption></figure>
+    <figure class="shot s2"><img src="img/g04.jpg" alt="Classic fastback"><figcaption class="mono">Classic fastback</figcaption></figure>
+    <figure class="shot s3"><img src="img/g08.jpg" alt="Black R/T"><figcaption class="mono">Black R/T</figcaption></figure>
+    <figure class="shot s4"><img src="img/g11.jpg" alt="Chevrolet tailgate"><figcaption class="mono">Chevrolet tailgate</figcaption></figure>
+    <figure class="shot s5"><img src="img/g14.jpg" alt="Black GMC"><figcaption class="mono">Black GMC</figcaption></figure>
+    <figure class="shot s6"><img src="img/g09.jpg" alt="Red SUV"><figcaption class="mono">Red SUV</figcaption></figure></div>
+</section>
+
+<section id="process">
+  <div class="stage">
+    <div class="big" id="pnum">01</div>
+    <div class="steps">
+      <div class="step"><span class="mono">Step 01</span><h3>Consultation</h3><p>We learn how you drive, where you park and what you want the car to look like in five years.</p></div>
+      <div class="step"><span class="mono">Step 02</span><h3>Inspection</h3><p>Every panel is checked under bright light so nothing gets sealed in by mistake.</p></div>
+      <div class="step"><span class="mono">Step 03</span><h3>Preparation</h3><p>Decontamination wash, clay and correction — a surface that&#x27;s truly clean.</p></div>
+      <div class="step"><span class="mono">Step 04</span><h3>Application</h3><p>Film, coating or detail work done by hand with premium products and patience.</p></div>
+      <div class="step"><span class="mono">Step 05</span><h3>Final inspection</h3><p>A second set of eyes on every edge, seam and reflection.</p></div>
+      <div class="step"><span class="mono">Step 06</span><h3>Delivery</h3><p>You get the keys back to a car that looks better than ever — and a plan to keep it there.</p></div></div>
+    <div class="bar"><i id="pbar"></i></div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="head"><div class="mono" style="color:var(--blue-2)">5.0 · 39 Google reviews</div><h2 class="wide">Drivers say it best.</h2></div>
+  <div class="rv-row" id="rvrow">
+    <div class="rv"><q>I brought my 1970 AAR cuda knowing I could trust them with my unique and rare muscle car. The transformation that occured just blew my mind.</q><div class="who"><span>Michael Volkmann</span><span class="stars">★★★★★</span></div></div>
+    <div class="rv"><q>My 2007 Tundra looks better now than when I bought it over ten years ago. Additionally, the blue on my Tesla looks deeper than it did when it was new.</q><div class="who"><span>roy mjr</span><span class="stars">★★★★★</span></div></div>
+    <div class="rv"><q>Brandt has detailed and ceramic-coated 3 of my Ram trucks. Each one of the trucks has been entered in Car Shows and each has won numerous trophies in their class.</q><div class="who"><span>Jay Spencer</span><span class="stars">★★★★★</span></div></div>
+    <div class="rv"><q>Amazingly Brandt brought back It’s olive green shine!</q><div class="who"><span>David W</span><span class="stars">★★★★★</span></div></div>
+  </div>
+</section>
+
+<div class="marquee"><div class="inner" id="mq">Kyle<span>✦</span>Central Texas<span>✦</span></div></div>
+
+<section id="quote">
+  <div>
+    <div class="mono" style="color:var(--blue-2)">Free instant quote</div>
+    <h2 class="wide">Get a free quote.</h2>
+    <a class="phone" href="tel:+14324160030">(432) 416-0030</a>
+    <p class="mono" style="margin-top:20px;color:var(--mute)">Kyle, TX 78640</p>
+  </div>
+  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Concept form — call (432) 416-0030';">
+    <span class="mono">What do you need?</span>
+    <div class="opts"><label><input type="checkbox"><span>Vehicle Reset</span></label><label><input type="checkbox"><span>Paint correction</span></label><label><input type="checkbox"><span>Ceramic coating</span></label><label><input type="checkbox"><span>Interior &amp; exterior</span></label></div>
+    <span class="mono" style="margin-top:10px">How soon?</span>
+    <div class="opts">
+      <label><input type="radio" name="when"><span>ASAP</span></label><label><input type="radio" name="when"><span>This week</span></label><label><input type="radio" name="when"><span>This month</span></label><label><input type="radio" name="when"><span>Flexible</span></label>
+    </div>
+    <input type="text" placeholder="Vehicle — year, make, model">
+    <input type="text" placeholder="Name">
+    <input type="tel" placeholder="Phone">
+    <input type="email" placeholder="Email">
+    <button type="submit">Get my free quote</button>
+  </form>
+</section>
+
+<footer class="mono"><span>512 Detail · Kyle, TX</span><span>Unofficial redesign concept · not the live website</span></footer>
+<div class="concept mono">Redesign concept · preview only</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger, SplitText);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const FRAMES = 136;
+const frameSrc = i => `../_shared/frames/f_${String(i + 1).padStart(3, "0")}.webp`;
+
+const canvas = document.getElementById("seq");
+const ctx = canvas.getContext("2d");
+const images = [];
+const seq = { frame: 0 };
+
+function drawFrame() {
+  const img = images[Math.round(seq.frame)];
+  if (!img || !img.complete || !img.naturalWidth) return;
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
+  const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
+  ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
+}
+
+function preload() {
+  const count = document.getElementById("count");
+  let loaded = 0;
+  return new Promise(resolve => {
+    for (let i = 0; i < FRAMES; i++) {
+      const img = new Image();
+      img.onload = img.onerror = () => {
+        loaded++;
+        count.textContent = Math.round(loaded / FRAMES * 100);
+        if (i === 0) drawFrame();
+        if (loaded === FRAMES) resolve();
+      };
+      img.src = frameSrc(i);
+      images[i] = img;
+    }
+  });
+}
+
+function intro() {
+  document.getElementById("loader").classList.add("done");
+  const lines = gsap.utils.toArray("#hero h1 .line");
+  const split = new SplitText(lines, { type: "chars" });
+  gsap.from(split.chars, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.035, delay: 0.2 });
+  gsap.from("#hero .sub", { opacity: 0, y: 20, duration: 1, delay: 0.8 });
+}
+
+function setupScroll() {
+  const lenis = new Lenis({ lerp: 0.09 });
+  lenis.on("scroll", ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const target = a.getAttribute("href");
+    if (target.length > 1) { e.preventDefault(); lenis.scrollTo(target, { offset: 0 }); }
+  }));
+
+  // hero: frame scrub + chapter callouts
+  const chapters = document.querySelectorAll("#hero .chapters div");
+  gsap.timeline({
+    scrollTrigger: {
+      trigger: "#hero", start: "top top", end: "bottom bottom", scrub: 0.6,
+      onUpdate: self => chapters.forEach((c, i) => c.classList.toggle("on", Math.min(2, Math.floor(self.progress * 3)) === i))
+    }
+  })
+    .to(seq, { frame: FRAMES - 1, snap: "frame", ease: "none", duration: 1, onUpdate: drawFrame }, 0)
+    .to("#hero .h-copy", { opacity: 0, y: -60, duration: 0.18 }, 0.05)
+    .fromTo("#c1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.1 }, 0.28)
+    .to("#c1", { opacity: 0, y: -30, duration: 0.1 }, 0.5)
+    .fromTo("#c2", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.1 }, 0.6)
+    .to("#c2", { opacity: 0, y: -30, duration: 0.1 }, 0.85);
+
+  // statement: word-by-word light-up
+  const words = new SplitText("#statement .split", { type: "words", wordsClass: "word" });
+  gsap.to(words.words, { opacity: 1, stagger: 0.1, ease: "none",
+    scrollTrigger: { trigger: "#statement", start: "top 75%", end: "center 45%", scrub: true } });
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const n = { v: 0 };
+    gsap.to(n, { v: +el.dataset.count, duration: 1.8, ease: "power2.out",
+      onUpdate: () => el.textContent = Math.round(n.v),
+      scrollTrigger: { trigger: el, start: "top 85%" } });
+  });
+
+  // services: pinned horizontal track
+  const track = document.querySelector("#services .track");
+  const scrollX = () => track.scrollWidth - innerWidth;
+  const horiz = gsap.to(track, { x: () => -scrollX(), ease: "none",
+    scrollTrigger: { trigger: "#services", pin: true, scrub: 0.8, end: () => "+=" + scrollX(), invalidateOnRefresh: true } });
+  gsap.utils.toArray(".card img").forEach(img => {
+    gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: "none",
+      scrollTrigger: { trigger: img.parentNode, containerAnimation: horiz, start: "left right", end: "right left", scrub: true } });
+  });
+
+  // correction: video window opens
+  gsap.to("#correction video", { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "none",
+    scrollTrigger: { trigger: "#correction", start: "top top", end: "60% bottom", scrub: true } });
+
+  // gallery: parallax inside frames + reveal
+  gsap.utils.toArray(".shot").forEach(fig => {
+    gsap.from(fig, { clipPath: "inset(100% 0 0 0)", duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: fig, start: "top 85%" } });
+    gsap.fromTo(fig.querySelector("img"), { yPercent: -10 }, { yPercent: 0, ease: "none",
+      scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: true } });
+  });
+
+  // process: pinned steps with outlined counter
+  const steps = gsap.utils.toArray("#process .step");
+  const pnum = document.getElementById("pnum");
+  const ptl = gsap.timeline({ scrollTrigger: { trigger: "#process", start: "top top", end: "bottom bottom", scrub: 0.5,
+    onUpdate: s => { pnum.textContent = "0" + Math.min(steps.length, Math.floor(s.progress * steps.length) + 1); } } });
+  steps.forEach((st, i) => {
+    ptl.fromTo(st, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4 }, i);
+    if (i < steps.length - 1) ptl.to(st, { opacity: 0, y: -40, duration: 0.3 }, i + 0.6);
+  });
+  ptl.to("#pbar", { width: "100%", ease: "none", duration: steps.length }, 0);
+
+  // reviews: drift with scroll
+  gsap.fromTo("#rvrow", { x: 0 }, { x: () => -(document.getElementById("rvrow").scrollWidth - innerWidth + 64), ease: "none",
+    scrollTrigger: { trigger: "#reviews", start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
+
+  // areas marquee
+  const mq = document.getElementById("mq");
+  mq.innerHTML += mq.innerHTML;
+  gsap.to(mq, { xPercent: -50, duration: 28, ease: "none", repeat: -1 });
+
+  gsap.from("#quote h2", { opacity: 0, y: 60, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#quote", start: "top 70%" } });
+}
+
+addEventListener("resize", drawFrame);
+
+if (reduce) {
+  preload().then(() => { seq.frame = FRAMES - 1; drawFrame(); document.getElementById("loader").classList.add("done"); });
+  gsap.set(["#statement .word", ".step"], { opacity: 1 });
+} else {
+  preload().then(() => { intro(); setupScroll(); ScrollTrigger.refresh(); });
+}
+</script>
+</body>
+</html>
