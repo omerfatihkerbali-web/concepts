@@ -39,7 +39,7 @@ nav .cta{border:1px solid var(--paper);padding:10px 18px;border-radius:99px}
 /* hero scrub */
 #hero{height:420vh;position:relative}
 #hero .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero .hl{position:absolute;inset:0;opacity:0;overflow:hidden}#hero .hl:first-of-type{opacity:1}#hero .hl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 20%,rgba(0,0,0,0) 40%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.78) 100%);pointer-events:none}#hero .hl img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);will-change:transform}
 #hero .shade{position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 100%,rgba(8,9,11,.9) 10%,transparent 60%),linear-gradient(to bottom,rgba(8,9,11,.55),transparent 30%)}
 #hero .h-copy{position:absolute;left:32px;right:32px;bottom:48px}
 #hero h1{font-size:clamp(54px,12.5vw,210px)}
@@ -158,11 +158,11 @@ footer{padding:40px 32px 60px;border-top:1px solid var(--line);display:flex;just
 
 <section id="hero">
   <div class="stage">
-    <canvas id="seq"></canvas>
+    <div class="hl"><img src="img/p10.jpg" alt="" fetchpriority="high"></div><div class="hl"><img src="img/p13.jpg" alt="" loading="eager"></div><div class="hl"><img src="img/p28.jpg" alt="" loading="eager"></div>
     <div class="shade"></div>
     <div class="callout" id="c1"><b>We come to you</b><p>Home, office or anywhere in Tampa Bay. Book online or call/text.</p></div>
     <div class="callout" id="c2"><b>Mold &amp; stain experts</b><p>Mold, spills, pet hair and cement overspray, handled and sanitized.</p></div>
-    <div class="chapters mono"><div data-i="0">01 Protect</div><div data-i="1">02 Coat</div><div data-i="2">03 Shine</div></div>
+    <div class="chapters mono"><div data-i="0">01 Clean</div><div data-i="1">02 Protect</div><div data-i="2">03 Shine</div></div>
     <div class="h-copy">
       <h1 class="wide" style="font-size:clamp(34px,11.11vw,210px)"><span class="line">Tampa&#x27;s</span><span class="line">driveway</span><span class="line">detailer.</span></h1>
       <div class="sub">
@@ -270,40 +270,16 @@ footer{padding:40px 32px 60px;border-top:1px solid var(--line);display:flex;just
 <script>
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const FRAMES = 136;
-const frameSrc = i => `../_shared/frames/f_${String(i + 1).padStart(3, "0")}.webp`;
-
-const canvas = document.getElementById("seq");
-const ctx = canvas.getContext("2d");
-const images = [];
-const seq = { frame: 0 };
-
-function drawFrame() {
-  const img = images[Math.round(seq.frame)];
-  if (!img || !img.complete || !img.naturalWidth) return;
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  const w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
-  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-  const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-  ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
-}
+const layers = gsap.utils.toArray("#hero .hl");
+const heroImgs = layers.map(l => l.querySelector("img"));
 
 function preload() {
   const count = document.getElementById("count");
   let loaded = 0;
   return new Promise(resolve => {
-    for (let i = 0; i < FRAMES; i++) {
-      const img = new Image();
-      img.onload = img.onerror = () => {
-        loaded++;
-        count.textContent = Math.round(loaded / FRAMES * 100);
-        if (i === 0) drawFrame();
-        if (loaded === FRAMES) resolve();
-      };
-      img.src = frameSrc(i);
-      images[i] = img;
-    }
+    const done = () => { loaded++; count.textContent = Math.round(loaded / heroImgs.length * 100); if (loaded === heroImgs.length) resolve(); };
+    heroImgs.forEach(img => { if (img.complete && img.naturalWidth) done(); else { img.onload = done; img.onerror = done; } });
+    setTimeout(resolve, 6000);
   });
 }
 
@@ -311,6 +287,7 @@ function intro() {
   document.getElementById("loader").classList.add("done");
   const lines = gsap.utils.toArray("#hero h1 .line");
   const split = new SplitText(lines, { type: "chars" });
+  gsap.to(heroImgs[0], { scale: 1.04, duration: 2.6, ease: "expo.out" });
   gsap.from(split.chars, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.035, delay: 0.2 });
   gsap.from("#hero .sub", { opacity: 0, y: 20, duration: 1, delay: 0.8 });
 }
@@ -333,7 +310,11 @@ function setupScroll() {
       onUpdate: self => chapters.forEach((c, i) => c.classList.toggle("on", Math.min(2, Math.floor(self.progress * 3)) === i))
     }
   })
-    .to(seq, { frame: FRAMES - 1, snap: "frame", ease: "none", duration: 1, onUpdate: drawFrame }, 0)
+    .to(heroImgs[0], { scale: 1.0, ease: "none", duration: 0.33 }, 0)
+    .fromTo(layers[1], { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.3)
+    .fromTo(heroImgs[1], { scale: 1.18 }, { scale: 1.0, ease: "none", duration: 0.36 }, 0.3)
+    .fromTo(layers[2], { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.62)
+    .fromTo(heroImgs[2], { scale: 1.18 }, { scale: 1.0, ease: "none", duration: 0.38 }, 0.62)
     .to("#hero .h-copy", { opacity: 0, y: -60, duration: 0.18 }, 0.05)
     .fromTo("#c1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.1 }, 0.28)
     .to("#c1", { opacity: 0, y: -30, duration: 0.1 }, 0.5)
@@ -395,10 +376,9 @@ function setupScroll() {
   gsap.from("#quote h2", { opacity: 0, y: 60, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#quote", start: "top 70%" } });
 }
 
-addEventListener("resize", drawFrame);
 
 if (reduce) {
-  preload().then(() => { seq.frame = FRAMES - 1; drawFrame(); document.getElementById("loader").classList.add("done"); });
+  preload().then(() => { gsap.set(heroImgs, { scale: 1 }); document.getElementById("loader").classList.add("done"); });
   gsap.set(["#statement .word", ".step"], { opacity: 1 });
 } else {
   preload().then(() => { intro(); setupScroll(); ScrollTrigger.refresh(); });
