@@ -282,9 +282,22 @@ function preload() {
   });
 }
 
+function fitHeadline(lines) {
+  const h1 = document.querySelector("#hero h1");
+  h1.style.fontSize = "";
+  lines.forEach(l => { l.style.whiteSpace = "nowrap"; });
+  let size = parseFloat(getComputedStyle(h1).fontSize);
+  while (size > 28 && lines.some(l => l.scrollWidth > h1.clientWidth + 1)) {
+    size -= 2;
+    h1.style.fontSize = size + "px";
+  }
+}
+
 function intro() {
   document.getElementById("loader").classList.add("done");
   const lines = gsap.utils.toArray("#hero h1 .line");
+  fitHeadline(lines);
+  window.addEventListener("resize", () => fitHeadline(lines));
   const split = new SplitText(lines, { type: "chars" });
   gsap.to(heroImgs[0], { scale: 1.04, duration: 2.6, ease: "expo.out" });
   gsap.from(split.chars, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.035, delay: 0.2 });
