@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Time 2 Shine — Redesign Concept</title>
-<meta name="description" content="Unofficial redesign concept for Time 2 Shine PPF & Tint Detailing Studio, Dallas TX.">
+<meta name="description" content="Unofficial redesign concept for Time 2 Shine PPF &amp; Tint Detailing Studio, Dallas, TX.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@ nav .cta{border:1px solid var(--paper);padding:10px 18px;border-radius:99px}
 /* hero scrub */
 #hero{height:420vh;position:relative}
 #hero .stage{position:sticky;top:0;height:100vh;overflow:hidden}
-#hero canvas{position:absolute;inset:0;width:100%;height:100%}
+#hero .hl{position:absolute;inset:0;opacity:0;overflow:hidden}#hero .hl:first-of-type{opacity:1}#hero .hl::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.62) 0%,rgba(0,0,0,.18) 20%,rgba(0,0,0,0) 40%,rgba(0,0,0,.25) 60%,rgba(0,0,0,.78) 100%);pointer-events:none}#hero .hl img{width:100%;height:100%;object-fit:cover;transform:scale(1.18);will-change:transform}
 #hero .shade{position:absolute;inset:0;background:radial-gradient(120% 80% at 20% 100%,rgba(8,9,11,.9) 10%,transparent 60%),linear-gradient(to bottom,rgba(8,9,11,.55),transparent 30%)}
 #hero .h-copy{position:absolute;left:32px;right:32px;bottom:48px}
 #hero h1{font-size:clamp(54px,12.5vw,210px)}
@@ -68,13 +68,13 @@ nav .cta{border:1px solid var(--paper);padding:10px 18px;border-radius:99px}
 #services{position:relative;height:100vh;overflow:hidden}
 #services .track{display:flex;gap:24px;height:100%;align-items:center;padding:0 32px;width:max-content}
 #services .intro{width:min(520px,80vw);flex-shrink:0;padding-right:40px}
-#services .intro h2{font-size:clamp(48px,7vw,110px)}
+#services .intro h2{font-size:clamp(40px,5.4vw,88px)}
 #services .intro p{color:#aab0b8;margin-top:24px;line-height:1.6}
 .card{position:relative;width:min(440px,78vw);height:68vh;flex-shrink:0;border-radius:6px;overflow:hidden;background:var(--ink-2)}
 .card img{width:100%;height:100%;object-fit:cover;transform:scale(1.15);filter:saturate(.9)}
 .card .info{position:absolute;inset:auto 0 0 0;padding:24px;background:linear-gradient(transparent,rgba(8,9,11,.92) 45%)}
 .card .num{color:var(--blue-2)}
-.card h3{font-variation-settings:"wdth" 125;font-size:34px;text-transform:uppercase;margin:8px 0 10px;line-height:.95}
+.card h3{font-variation-settings:"wdth" 118;font-size:30px;text-transform:uppercase;margin:8px 0 10px;line-height:.95}
 .card p{color:#c2c7ce;font-size:15px;line-height:1.5}
 
 /* video reveal */
@@ -144,7 +144,7 @@ footer{padding:40px 32px 60px;border-top:1px solid var(--line);display:flex;just
 .concept{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:60;background:rgba(17,19,23,.85);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:99px;padding:9px 16px;color:#c7ccd3;white-space:nowrap}
 @media(max-width:520px){.concept{font-size:10px}}
 @media (prefers-reduced-motion:reduce){#hero{height:100vh}#process{height:auto}#process .stage{position:relative}#process .step{position:relative;opacity:1;margin-bottom:40px}#process .steps{height:auto}}
-</style>
+:root{--blue:#38bdf8;--blue-2:#e0f2fe}</style>
 </head>
 <body>
 
@@ -158,15 +158,15 @@ footer{padding:40px 32px 60px;border-top:1px solid var(--line);display:flex;just
 
 <section id="hero">
   <div class="stage">
-    <canvas id="seq"></canvas>
+    <div class="hl"><img src="img/finished-detail-of-corvette-sports.jpg" alt="" fetchpriority="high"></div><div class="hl"><img src="img/high-end-protection-for-your-vehicle.jpg" alt="" loading="eager"></div><div class="hl"><img src="img/suv-matte-paint-coating.jpg" alt="" loading="eager"></div>
     <div class="shade"></div>
-    <div class="callout" id="c1"><b>Paint protection film</b><p>A self-healing, invisible shield against Texas gravel, bugs and sun.</p></div>
-    <div class="callout" id="c2"><b>Ceramic coating</b><p>Glass-like gloss that bonds to your paint and sheds water for years.</p></div>
-    <div class="chapters mono"><div data-i="0">01 Protect</div><div data-i="1">02 Coat</div><div data-i="2">03 Shine</div></div>
+    <div class="callout" id="c1"><b>Paint protection film</b><p>A self-healing shield against gravel, bugs and sun.</p></div>
+    <div class="callout" id="c2"><b>Ceramic coating</b><p>Glass-like gloss that bonds to your paint and sheds water.</p></div>
+    <div class="chapters mono"><div data-i="0">01 Clean</div><div data-i="1">02 Protect</div><div data-i="2">03 Shine</div></div>
     <div class="h-copy">
-      <h1 class="wide"><span class="line">Invisible</span><span class="line">armor.</span></h1>
+      <h1 class="wide" style="font-size:clamp(34px,11.11vw,210px)"><span class="line">Invisible</span><span class="line">armor.</span></h1>
       <div class="sub">
-        <p>PPF, ceramic coating and custom wraps in Dallas — for drivers who notice every swirl.</p>
+        <p>Paint protection film, ceramic coating, wraps and tint in Dallas, for drivers who notice every swirl.</p>
         <div class="badge"><span class="stars">★★★★★</span><span class="mono">5.0 · 532 Google reviews</span></div>
       </div>
     </div>
@@ -174,46 +174,41 @@ footer{padding:40px 32px 60px;border-top:1px solid var(--line);display:flex;just
 </section>
 
 <section id="statement">
-  <p class="split">Twenty years in Dallas. One obsession: paint that looks better than the day it left the factory — and stays that way.</p>
-  <div class="meta">
-    <div><b data-count="20">0</b><span class="mono">Years detailing</span></div>
-    <div><b data-count="532">0</b><span class="mono">Five-star reviews</span></div>
+  <p class="split">Full-body PPF on a Model Y after paint correction. A color-change wrap on a 911 that looks like new paint. Updates while the car is in the studio, and finished on schedule.</p>
+  <div class="meta"><div><b data-count="532">0</b><span class="mono">Google reviews</span></div>
     <div><b>5.0</b><span class="mono">Google rating</span></div>
-  </div>
+    <div><b data-count="5">0</b><span class="mono">Core services</span></div></div>
 </section>
 
 <section id="services">
   <div class="track">
     <div class="intro">
       <div class="mono" style="color:var(--blue-2)">What we do</div>
-      <h2 class="wide">Five ways to protect your paint.</h2>
-      <p>Every package starts with an inspection and ends with a final walk-around. Premium films and coatings only.</p>
+      <h2 class="wide" style="font-size:clamp(34px,5.40vw,88px)">What we do.</h2>
+      <p>Every job starts with an inspection and ends with a final walk-around.</p>
     </div>
-    <article class="card"><img src="img/ppf-coating-application-process.jpg" alt="Installing paint protection film on a headlight"><div class="info"><span class="num mono">01</span><h3>Paint Protection Film</h3><p>Clear or colored, full-front or full-body. Absorbs rock chips so your paint doesn't.</p></div></article>
-    <article class="card"><img src="img/ceramic-coating-close-up.jpg" alt="Red BMW M2 after ceramic coating"><div class="info"><span class="num mono">02</span><h3>Ceramic Coating</h3><p>Deep gloss, hydrophobic, UV and chemical resistant. Paint, wheels, glass and trim.</p></div></article>
-    <article class="card"><img src="img/colored-ppf-and-ceramic-options.jpg" alt="Vinyl wrap color swatches on a blue car"><div class="info"><span class="num mono">03</span><h3>Vinyl Wraps</h3><p>Gloss, satin, matte or carbon. Change the color — keep the original paint underneath.</p></div></article>
-    <article class="card"><img src="img/buffing-out-final-detail.jpg" alt="Machine polishing during paint correction"><div class="info"><span class="num mono">04</span><h3>Paint Correction</h3><p>Multi-stage polishing that removes swirls, scratches and haze before anything is sealed in.</p></div></article>
-    <article class="card"><img src="img/finished-detail-of-brand-new-truck.jpg" alt="Ford Raptor after detailing"><div class="info"><span class="num mono">05</span><h3>Ceramic Window Tint</h3><p>Heat rejection and UV protection that keeps the cabin cool through a Dallas summer.</p></div></article>
+    <article class="card"><img src="img/ppf-clear-installation.jpg" alt="Installer trimming clear paint protection film"><div class="info"><span class="num mono">01</span><h3>Paint Protection Film</h3><p>Clear or colored, full-front or full-body. Takes the rock chips so your paint doesn&#x27;t.</p></div></article>
+    <article class="card"><img src="img/ceramic-coating-close-up.jpg" alt="Red sports car front after ceramic coating"><div class="info"><span class="num mono">02</span><h3>Ceramic Coating</h3><p>Deep gloss and water beading for paint, wheels, glass and trim.</p></div></article>
+    <article class="card"><img src="img/colored-ppf-and-ceramic-options.jpg" alt="Colored film swatches on a blue panel"><div class="info"><span class="num mono">03</span><h3>Vinyl Wraps</h3><p>Gloss, satin, matte or color change, with the original paint kept underneath.</p></div></article>
+    <article class="card"><img src="img/buffing-out-final-detail.jpg" alt="Polisher on a car panel"><div class="info"><span class="num mono">04</span><h3>Paint Correction</h3><p>Polishing that takes out swirls and haze before anything is sealed in.</p></div></article>
   </div>
 </section>
 
 <section id="correction">
   <div class="stage">
-    <video src="img/buff.mp4" muted loop playsinline autoplay preload="auto"></video>
-    <div class="txt"><div class="mono">Paint correction</div><h2 class="wide">Swirls out.<br>Depth in.</h2></div>
+    <video src="../_shared/buff.mp4" muted loop playsinline autoplay preload="auto"></video>
+    <div class="txt"><div class="mono">Dallas, Texas</div><h2 class="wide" style="font-size:clamp(34px,10.00vw,170px)">Every<br>edge.</h2></div>
   </div>
 </section>
 
 <section id="work">
-  <div class="head"><h2 class="wide">Recent<br>work</h2><span class="mono">Straight from the studio floor</span></div>
-  <div class="grid">
-    <figure class="shot s1"><img src="img/finished-detail-of-corvette-sports.jpg" alt="Blue Corvette Z06"><figcaption class="mono">Corvette · PPF + Ceramic</figcaption></figure>
-    <figure class="shot s2"><img src="img/high-end-protection-for-your-vehicle.jpg" alt="Matte grey Ferrari"><figcaption class="mono">Ferrari · Matte protection</figcaption></figure>
-    <figure class="shot s3"><img src="img/vinyl-wrap-close-up.jpg" alt="White Mercedes E53"><figcaption class="mono">Mercedes E53 · Wrap</figcaption></figure>
-    <figure class="shot s4"><img src="img/suv-matte-paint-coating.jpg" alt="Satin black Range Rover"><figcaption class="mono">Range Rover · Satin black</figcaption></figure>
-    <figure class="shot s5"><img src="img/ppf-clear-installation.jpg" alt="Clear PPF being squeegeed"><figcaption class="mono">Clear PPF install</figcaption></figure>
-    <figure class="shot s6"><img src="img/ceramic-coating-close-up.jpg" alt="Red BMW M2"><figcaption class="mono">BMW M2 · Ceramic</figcaption></figure>
-  </div>
+  <div class="head"><h2 class="wide">Recent<br>work</h2><span class="mono">From the studio floor</span></div>
+  <div class="grid"><figure class="shot s1"><img src="img/finished-detail-of-corvette-sports.jpg" alt="Blue sports car"><figcaption class="mono">Blue sports car</figcaption></figure>
+    <figure class="shot s2"><img src="img/high-end-protection-for-your-vehicle.jpg" alt="Ferrari, matte protection"><figcaption class="mono">Ferrari, matte protection</figcaption></figure>
+    <figure class="shot s3"><img src="img/suv-matte-paint-coating.jpg" alt="Satin SUV"><figcaption class="mono">Satin SUV</figcaption></figure>
+    <figure class="shot s4"><img src="img/vinyl-wrap-close-up.jpg" alt="White sedan"><figcaption class="mono">White sedan</figcaption></figure>
+    <figure class="shot s5"><img src="img/finished-detail-of-brand-new-truck.jpg" alt="Ford pickup"><figcaption class="mono">Ford pickup</figcaption></figure>
+    <figure class="shot s6"><img src="img/ppf-coating-application-process.jpg" alt="PPF install"><figcaption class="mono">PPF install</figcaption></figure></div>
 </section>
 
 <section id="process">
@@ -221,12 +216,11 @@ footer{padding:40px 32px 60px;border-top:1px solid var(--line);display:flex;just
     <div class="big" id="pnum">01</div>
     <div class="steps">
       <div class="step"><span class="mono">Step 01</span><h3>Consultation</h3><p>We learn how you drive, where you park and what you want the car to look like in five years.</p></div>
-      <div class="step"><span class="mono">Step 02</span><h3>Inspection</h3><p>Every panel is checked under studio light so nothing gets sealed under film or coating.</p></div>
-      <div class="step"><span class="mono">Step 03</span><h3>Preparation</h3><p>Decontamination wash, clay and correction — a surface that's truly clean.</p></div>
-      <div class="step"><span class="mono">Step 04</span><h3>Application</h3><p>Film, coating or wrap applied by hand with premium materials and patience.</p></div>
+      <div class="step"><span class="mono">Step 02</span><h3>Inspection</h3><p>Every panel is checked under bright light so nothing gets sealed in by mistake.</p></div>
+      <div class="step"><span class="mono">Step 03</span><h3>Preparation</h3><p>Decontamination wash, clay and correction — a surface that&#x27;s truly clean.</p></div>
+      <div class="step"><span class="mono">Step 04</span><h3>Application</h3><p>Film, coating or detail work done by hand with premium products and patience.</p></div>
       <div class="step"><span class="mono">Step 05</span><h3>Final inspection</h3><p>A second set of eyes on every edge, seam and reflection.</p></div>
-      <div class="step"><span class="mono">Step 06</span><h3>Delivery</h3><p>You get the keys back to a car that looks better than ever — and a care plan to keep it there.</p></div>
-    </div>
+      <div class="step"><span class="mono">Step 06</span><h3>Delivery</h3><p>You get the keys back to a car that looks better than ever — and a plan to keep it there.</p></div></div>
     <div class="bar"><i id="pbar"></i></div>
   </div>
 </section>
@@ -234,27 +228,25 @@ footer{padding:40px 32px 60px;border-top:1px solid var(--line);display:flex;just
 <section id="reviews">
   <div class="head"><div class="mono" style="color:var(--blue-2)">5.0 · 532 Google reviews</div><h2 class="wide">Drivers say it best.</h2></div>
   <div class="rv-row" id="rvrow">
-    <div class="rv"><q>Outstanding attention to detail! I had Jon's team apply PPF to my entire Tesla Model Y after performing some paint corrections… I received timely updates during their progress and it was completed as scheduled.</q><div class="who"><span>David Bruce</span><span class="stars">★★★★★</span></div></div>
-    <div class="rv"><q>Jon and team are best in the business… Jon ended up educating me on the different elements that go into protecting a car. 6 months later, I came back and the car looks better than it did Day 1.</q><div class="who"><span>John Yang</span><span class="stars">★★★★★</span></div></div>
-    <div class="rv"><q>Amazing new look for my 911… The wrap turned out better than I expected. It looks like new paint and I've gotten many compliments and knowing nods from other Porsche drivers.</q><div class="who"><span>Drew Ten Eyck</span><span class="stars">★★★★★</span></div></div>
-    <div class="rv"><q>So ecstatic about my car! They made sure every detail was perfect. I called 20 plus car shops before making my decision and I'm glad I did.</q><div class="who"><span>Cody Famiglietti</span><span class="stars">★★★★★</span></div></div>
+    <div class="rv"><q>Outstanding attention to detail! I had Jon&#x27;s team apply PPF to my entire Tesla Model Y after performing some paint corrections</q><div class="who"><span>David Bruce</span><span class="stars">★★★★★</span></div></div>
+    <div class="rv"><q>6 months later, I came back and the car looks better than it did Day 1.</q><div class="who"><span>John Yang</span><span class="stars">★★★★★</span></div></div>
+    <div class="rv"><q>The wrap turned out better than I expected. It looks like new paint and I&#x27;ve gotten many compliments and knowing nods from other Porsche drivers.</q><div class="who"><span>Drew Ten Eyck</span><span class="stars">★★★★★</span></div></div>
+    <div class="rv"><q>So ecstatic about my car! They made sure every detail was perfect. I called 20 plus car shops before making my decision and I&#x27;m glad I did.</q><div class="who"><span>Cody Famiglietti</span><span class="stars">★★★★★</span></div></div>
   </div>
 </section>
 
-<div class="marquee"><div class="inner" id="mq">Dallas<span>✦</span>Plano<span>✦</span>Frisco<span>✦</span>McKinney<span>✦</span>Allen<span>✦</span>Southlake<span>✦</span>Grapevine<span>✦</span>Coppell<span>✦</span>Keller<span>✦</span>Flower Mound<span>✦</span></div></div>
+<div class="marquee"><div class="inner" id="mq">Dallas<span>✦</span>PPF<span>✦</span>Ceramic<span>✦</span>Wraps<span>✦</span>Tint<span>✦</span></div></div>
 
 <section id="quote">
   <div>
     <div class="mono" style="color:var(--blue-2)">Free instant quote</div>
-    <h2 class="wide">Let's make it shine.</h2>
+    <h2 class="wide">Let&#x27;s make it shine.</h2>
     <a class="phone" href="tel:+12142414664">214-241-4664</a>
     <p class="mono" style="margin-top:20px;color:var(--mute)">2717 Egan Ave · Dallas, TX</p>
   </div>
   <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Concept form — call 214-241-4664';">
     <span class="mono">What do you need?</span>
-    <div class="opts">
-      <label><input type="checkbox"><span>PPF</span></label><label><input type="checkbox"><span>Ceramic coating</span></label><label><input type="checkbox"><span>Vinyl wrap</span></label><label><input type="checkbox"><span>Paint correction</span></label><label><input type="checkbox"><span>Window tint</span></label>
-    </div>
+    <div class="opts"><label><input type="checkbox"><span>PPF</span></label><label><input type="checkbox"><span>Ceramic coating</span></label><label><input type="checkbox"><span>Vinyl wrap</span></label><label><input type="checkbox"><span>Paint correction</span></label><label><input type="checkbox"><span>Window tint</span></label></div>
     <span class="mono" style="margin-top:10px">How soon?</span>
     <div class="opts">
       <label><input type="radio" name="when"><span>ASAP</span></label><label><input type="radio" name="when"><span>This week</span></label><label><input type="radio" name="when"><span>This month</span></label><label><input type="radio" name="when"><span>Flexible</span></label>
@@ -277,40 +269,16 @@ footer{padding:40px 32px 60px;border-top:1px solid var(--line);display:flex;just
 <script>
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const FRAMES = 136;
-const frameSrc = i => `frames/f_${String(i + 1).padStart(3, "0")}.webp`;
-
-const canvas = document.getElementById("seq");
-const ctx = canvas.getContext("2d");
-const images = [];
-const seq = { frame: 0 };
-
-function drawFrame() {
-  const img = images[Math.round(seq.frame)];
-  if (!img || !img.complete || !img.naturalWidth) return;
-  const dpr = Math.min(devicePixelRatio || 1, 2);
-  const w = canvas.clientWidth * dpr, h = canvas.clientHeight * dpr;
-  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-  const s = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-  const iw = img.naturalWidth * s, ih = img.naturalHeight * s;
-  ctx.drawImage(img, (w - iw) / 2, (h - ih) / 2, iw, ih);
-}
+const layers = gsap.utils.toArray("#hero .hl");
+const heroImgs = layers.map(l => l.querySelector("img"));
 
 function preload() {
   const count = document.getElementById("count");
   let loaded = 0;
   return new Promise(resolve => {
-    for (let i = 0; i < FRAMES; i++) {
-      const img = new Image();
-      img.onload = img.onerror = () => {
-        loaded++;
-        count.textContent = Math.round(loaded / FRAMES * 100);
-        if (i === 0) drawFrame();
-        if (loaded === FRAMES) resolve();
-      };
-      img.src = frameSrc(i);
-      images[i] = img;
-    }
+    const done = () => { loaded++; count.textContent = Math.round(loaded / heroImgs.length * 100); if (loaded === heroImgs.length) resolve(); };
+    heroImgs.forEach(img => { if (img.complete && img.naturalWidth) done(); else { img.onload = done; img.onerror = done; } });
+    setTimeout(resolve, 6000);
   });
 }
 
@@ -318,6 +286,7 @@ function intro() {
   document.getElementById("loader").classList.add("done");
   const lines = gsap.utils.toArray("#hero h1 .line");
   const split = new SplitText(lines, { type: "chars" });
+  gsap.to(heroImgs[0], { scale: 1.04, duration: 2.6, ease: "expo.out" });
   gsap.from(split.chars, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.035, delay: 0.2 });
   gsap.from("#hero .sub", { opacity: 0, y: 20, duration: 1, delay: 0.8 });
 }
@@ -340,7 +309,11 @@ function setupScroll() {
       onUpdate: self => chapters.forEach((c, i) => c.classList.toggle("on", Math.min(2, Math.floor(self.progress * 3)) === i))
     }
   })
-    .to(seq, { frame: FRAMES - 1, snap: "frame", ease: "none", duration: 1, onUpdate: drawFrame }, 0)
+    .to(heroImgs[0], { scale: 1.0, ease: "none", duration: 0.33 }, 0)
+    .fromTo(layers[1], { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.3)
+    .fromTo(heroImgs[1], { scale: 1.18 }, { scale: 1.0, ease: "none", duration: 0.36 }, 0.3)
+    .fromTo(layers[2], { opacity: 0 }, { opacity: 1, duration: 0.08 }, 0.62)
+    .fromTo(heroImgs[2], { scale: 1.18 }, { scale: 1.0, ease: "none", duration: 0.38 }, 0.62)
     .to("#hero .h-copy", { opacity: 0, y: -60, duration: 0.18 }, 0.05)
     .fromTo("#c1", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.1 }, 0.28)
     .to("#c1", { opacity: 0, y: -30, duration: 0.1 }, 0.5)
@@ -402,10 +375,9 @@ function setupScroll() {
   gsap.from("#quote h2", { opacity: 0, y: 60, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: "#quote", start: "top 70%" } });
 }
 
-addEventListener("resize", drawFrame);
 
 if (reduce) {
-  preload().then(() => { seq.frame = FRAMES - 1; drawFrame(); document.getElementById("loader").classList.add("done"); });
+  preload().then(() => { gsap.set(heroImgs, { scale: 1 }); document.getElementById("loader").classList.add("done"); });
   gsap.set(["#statement .word", ".step"], { opacity: 1 });
 } else {
   preload().then(() => { intro(); setupScroll(); ScrollTrigger.refresh(); });
