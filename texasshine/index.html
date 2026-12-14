@@ -298,6 +298,7 @@ function intro() {
   const lines = gsap.utils.toArray("#hero h1 .line");
   fitHeadline(lines);
   window.addEventListener("resize", () => fitHeadline(lines));
+  if (document.fonts) document.fonts.ready.then(() => fitHeadline(lines));
   const split = new SplitText(lines, { type: "chars" });
   gsap.to(heroImgs[0], { scale: 1.04, duration: 2.6, ease: "expo.out" });
   gsap.from(split.chars, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.035, delay: 0.2 });

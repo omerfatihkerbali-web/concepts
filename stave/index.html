@@ -296,6 +296,7 @@ function intro() {
   const lines = gsap.utils.toArray("#hero h1 .line");
   fitHeadline(lines);
   window.addEventListener("resize", () => fitHeadline(lines));
+  if (document.fonts) document.fonts.ready.then(() => fitHeadline(lines));
   const split = new SplitText(lines, { type: "chars" });
   gsap.to(heroImgs[0], { scale: 1.04, duration: 2.6, ease: "expo.out" });
   gsap.from(split.chars, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.035, delay: 0.2 });
@@ -375,7 +376,7 @@ function setupScroll() {
   ptl.to("#pbar", { width: "100%", ease: "none", duration: steps.length }, 0);
 
   // reviews: drift with scroll
-  gsap.fromTo("#rvrow", { x: 0 }, { x: () => -(document.getElementById("rvrow").scrollWidth - innerWidth + 64), ease: "none",
+  if (document.getElementById("rvrow")) gsap.fromTo("#rvrow", { x: 0 }, { x: () => -(document.getElementById("rvrow").scrollWidth - innerWidth + 64), ease: "none",
     scrollTrigger: { trigger: "#reviews", start: "top bottom", end: "bottom top", scrub: true, invalidateOnRefresh: true } });
 
   // areas marquee
