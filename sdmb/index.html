@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Southern Dream Landscaping | Hardscaping &amp; landscape design in Murfreesboro, TN</title>
+<meta name="description" content="Southern Dream Landscaping: hardscaping &amp; landscape design in Murfreesboro, TN. 5.0 stars from 83 Google reviews.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--spruce:#1E3B33;--spruce-2:#28493F;--flag:#DDE1D9;--flag-2:#EEF0EB;--moss:#6B8F3E;--sand:#C8A46A;--ink:#17211D;--mute:#56625C;
+  --display:"Archivo",system-ui,sans-serif;--body:"Public Sans",system-ui,sans-serif;--r:6px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:400 17px/1.6 var(--body);color:var(--ink);background:var(--flag-2);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);font-stretch:125%;font-weight:750;letter-spacing:-.01em;line-height:1.02;margin:0}
+h2{font-size:clamp(30px,4.2vw,54px)}
+h3{font-size:21px;font-stretch:112%;line-height:1.15}
+p{margin:0}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r);padding:14px 22px;font:600 16px/1 var(--body);text-decoration:none;cursor:pointer}
+.btn-sand{background:var(--sand);color:var(--ink)}
+.btn-sand:hover{background:#d6b47c}
+.btn-line{border:1.5px solid currentColor;background:transparent}
+
+/* top bar (Q: how do I reach them — always visible) */
+.bar{position:sticky;top:0;z-index:50;background:var(--spruce);color:var(--flag)}
+.bar .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.brand{font-family:var(--display);font-stretch:118%;font-weight:800;font-size:19px;text-decoration:none;margin-right:auto;line-height:1.05}
+.brand small{display:block;font:500 12px/1.2 var(--body);opacity:.7;font-stretch:100%}
+.bar nav{display:flex;gap:22px;font-size:15px}
+.bar nav a{text-decoration:none;opacity:.85}.bar nav a:hover{opacity:1}
+.bar .tel{font-weight:600;text-decoration:none;white-space:nowrap}
+.bar .btn{padding:11px 16px;font-size:15px}
+
+/* hero (Q1: is this for me?) */
+.hero{position:relative;background:var(--spruce);color:var(--flag);overflow:hidden}
+.hero-img{position:absolute;inset:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;transform:scale(1.06);animation:settle 2.4s cubic-bezier(.2,.7,.2,1) forwards}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,40,34,.93) 0%,rgba(23,40,34,.78) 45%,rgba(23,40,34,.25) 100%)}
+@keyframes settle{to{transform:scale(1)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.35fr 1fr;gap:56px;align-items:center;padding:88px 0 96px;min-height:min(86vh,760px)}
+.hero h1{font-size:clamp(34px,4.4vw,62px);max-width:16ch}
+.hero .lede{margin-top:22px;font-size:19px;max-width:46ch;opacity:.92}
+.proof{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:30px;font-size:15px}
+.proof b{font:800 26px/1 var(--display);font-stretch:112%;display:block;color:var(--sand)}
+.quote{background:var(--flag-2);color:var(--ink);border-radius:10px;padding:28px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.quote h2{font-size:26px;font-stretch:112%}
+.quote p.note{color:var(--mute);font-size:14px;margin:8px 0 18px}
+.quote label{display:block;font-size:14px;font-weight:600;margin:12px 0 6px}
+.quote input,.quote select{width:100%;padding:12px 13px;border:1.5px solid #c9cfc6;border-radius:var(--r);font:inherit;font-size:16px;background:#fff}
+.quote .btn{width:100%;margin-top:18px;background:var(--spruce);color:var(--flag)}
+.quote .btn:hover{background:var(--spruce-2)}
+.quote .sent{display:none;margin-top:14px;font-size:14px;color:var(--spruce);font-weight:600}
+.quote.done .sent{display:block}
+
+/* the year in the yard — the one big moment */
+.year{background:var(--ink);color:var(--flag);padding:110px 0 40px}
+.year header{max-width:60ch;margin-bottom:56px}
+.year header p{margin-top:16px;opacity:.75;font-size:18px}
+.year .grid{display:grid;grid-template-columns:1.15fr 1fr;gap:64px}
+.stage{position:sticky;top:96px;height:min(72vh,640px);border-radius:10px;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 1.6s ease}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage .season{position:absolute;left:22px;bottom:18px;font:800 clamp(40px,6vw,86px)/.9 var(--display);font-stretch:125%;color:var(--flag);text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.chapters{padding-bottom:30vh}
+.chapter{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .5s}
+.chapter.on{opacity:1}
+.chapter .when{font-weight:600;color:var(--sand);font-size:15px;margin-bottom:12px}
+.chapter h3{font-size:clamp(26px,3vw,38px);font-stretch:118%}
+.chapter p{margin-top:16px;opacity:.85;max-width:44ch}
+.ch-img{display:none;position:relative;margin:0 0 22px;border-radius:10px;overflow:hidden}
+.ch-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.ch-img span{position:absolute;left:16px;bottom:10px;font:800 46px/.9 var(--display);font-stretch:125%;color:var(--flag);text-shadow:0 4px 24px rgba(0,0,0,.5)}
+
+/* before / after */
+.ba{padding:110px 0;background:var(--flag)}
+.ba .grid{display:grid;grid-template-columns:1fr 1.4fr;gap:56px;align-items:center}
+.ba p{margin-top:16px;color:var(--mute);max-width:42ch}
+.compare{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;user-select:none}
+.compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.compare .after{clip-path:inset(0 0 0 var(--x,50%))}
+.compare .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--flag);transform:translateX(-50%);pointer-events:none}
+.compare .handle::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;border-radius:50%;background:var(--flag);transform:translate(-50%,-50%);box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.compare .tag{position:absolute;top:14px;padding:5px 10px;border-radius:4px;background:rgba(23,33,29,.75);color:var(--flag);font-size:13px;font-weight:600}
+.compare .tag.b{left:14px}.compare .tag.a{right:14px}
+
+/* Q3: do they get it? problems in the homeowner's words */
+.gets{padding:110px 0}
+.gets header{max-width:58ch}
+.pairs{margin-top:48px;display:grid;grid-template-columns:repeat(2,1fr);gap:0 56px}
+.pair{padding:26px 0;border-top:1.5px solid #cbd1c7;display:grid;grid-template-columns:1fr;gap:10px}
+.pair q{font:600 21px/1.3 var(--display);font-stretch:108%;quotes:"\201C" "\201D"}
+.pair p{color:var(--mute)}
+.pair img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:var(--r);margin-top:8px}
+
+/* Q2: can I trust them? */
+.trust{background:var(--spruce);color:var(--flag);padding:110px 0}
+.trust .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:center}
+.trust .photo img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.trust .story p{margin-top:18px;opacity:.88;max-width:52ch}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.badges span{border:1.5px solid rgba(221,225,217,.35);border-radius:var(--r);padding:8px 12px;font-size:14px}
+.reviews{margin-top:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.review{margin:0;border-top:3px solid var(--sand);padding-top:20px}
+.review .stars{color:var(--sand);letter-spacing:2px;font-size:15px}
+.review p{margin-top:10px;font-size:17px}
+.review cite{display:block;margin-top:12px;font-style:normal;font-size:14px;opacity:.7}
+
+/* Q4: where do I go? */
+.steps{padding:110px 0}
+.steps ol{list-style:none;margin:48px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px;counter-reset:s}
+.steps li{counter-increment:s;background:#fff;border-radius:10px;padding:30px}
+.steps li::before{content:counter(s);display:block;font:800 54px/1 var(--display);font-stretch:125%;color:var(--moss);margin-bottom:18px}
+.steps li p{margin-top:10px;color:var(--mute)}
+
+/* gallery */
+.work{padding:0 0 110px}
+.work header{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:36px}
+.shots{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:150px;gap:12px}
+.shots figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.shots figure:hover img{transform:scale(1.03)}
+.shots figcaption{position:absolute;left:10px;bottom:10px;background:rgba(23,33,29,.78);color:var(--flag);font-size:13px;padding:5px 9px;border-radius:4px}
+.shots figure{grid-column:span 3;grid-row:span 2}
+.shots .g1{grid-column:span 4;grid-row:span 3}.shots .g2{grid-column:span 2;grid-row:span 3}
+
+/* areas + faq */
+.areas{background:var(--flag);padding:90px 0}
+.areas .grid{display:grid;grid-template-columns:1fr 1.3fr;gap:56px}
+.areas ul{columns:2;margin:0;padding:0;list-style:none;font-size:18px}
+.areas li{padding:9px 0;border-bottom:1px solid #c9cfc6;break-inside:avoid}
+.faq{padding:110px 0}
+.faq .grid{display:grid;grid-template-columns:1fr 1.5fr;gap:56px}
+details{border-top:1.5px solid #cbd1c7;padding:20px 0}
+details:last-child{border-bottom:1.5px solid #cbd1c7}
+summary{cursor:pointer;font:600 19px/1.35 var(--display);font-stretch:106%;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--moss);transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin-top:12px;color:var(--mute);max-width:62ch}
+
+/* Q5: is it worth doing now? */
+.now{position:relative;color:var(--flag);background:var(--spruce);overflow:hidden}
+.now img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.now .wrap{position:relative;padding:120px 0;max-width:760px;text-align:center}
+.now h2{font-size:clamp(34px,4.8vw,62px)}
+.now p{margin:20px auto 0;max-width:52ch;opacity:.9;font-size:19px}
+.now .ctas{display:flex;justify-content:center;gap:14px;margin-top:34px;flex-wrap:wrap}
+footer{background:var(--ink);color:var(--flag);padding:40px 0 96px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;opacity:.75}
+
+.callbar{display:none}
+@media (max-width:900px){
+  .bar nav,.bar .btn,.brand small{display:none}
+  .bar .wrap{height:56px}.brand{font-size:16px}.bar .tel{font-size:15px}
+  .hero .wrap,.year .grid,.ba .grid,.trust .grid,.areas .grid,.faq .grid{grid-template-columns:1fr}
+  .hero .wrap{padding:56px 0 64px;gap:36px;min-height:0}
+  .hero-img::after{background:linear-gradient(180deg,rgba(23,40,34,.9),rgba(23,40,34,.82))}
+  .year .grid{gap:0}.stage{display:none}
+  .chapters{padding-bottom:0}.chapter{min-height:0;opacity:1;padding-bottom:56px}.ch-img{display:block}
+  .pairs,.reviews,.steps ol{grid-template-columns:1fr}
+  .shots{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .shots figure{grid-column:span 1!important;grid-row:span 1!important}
+  .shots .g1{grid-column:span 2!important;grid-row:span 2!important}
+  .areas ul{columns:1}
+  .callbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--spruce);padding:10px;gap:10px;box-shadow:0 -8px 24px rgba(0,0,0,.25)}
+  .callbar a{text-align:center}
+  .callbar .btn-line{color:var(--flag)}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.stage img{transform:none}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top">Southern Dream Landscaping<small>Hardscaping &amp; landscape design · Murfreesboro, TN</small></a>
+  <nav aria-label="Sections"><a href="#year">Services</a><a href="#work">Our work</a><a href="#reviews">Reviews</a><a href="#areas">Areas</a></nav>
+  <a class="tel" href="tel:+16156309056">(615) 630-9056</a>
+  <a class="btn btn-sand" href="#estimate">Get a free quote</a>
+</div></div>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-img"><img src="img/m07.jpg" alt="Block retaining wall with steps and chairs on a gravel patio"></div>
+  <div class="wrap">
+    <div>
+      <h1>Patios, walls and gardens in Murfreesboro</h1>
+      <p class="lede">Paver patios, retaining walls and garden beds, designed by Zack and built by his crew.</p>
+      <div class="proof">
+        <span><b>5.0★</b>Google rating</span>
+        <span><b>83</b>Google reviews</span>
+        <span><b>✓</b>Licensed and insured</span>
+      </div>
+    </div>
+    <form class="quote" id="estimate" onsubmit="event.preventDefault();this.classList.add('done')">
+      <h2>Describe your project</h2>
+      <p class="note">Tell us about your yard. Zack will get back to you.</p>
+      <label for="qn">Name</label><input id="qn" autocomplete="name" required>
+      <label for="qp">Phone</label><input id="qp" type="tel" autocomplete="tel" required>
+      <label for="qs">Project</label>
+      <select id="qs"><option>Paver patio</option><option>Retaining wall</option><option>Fire pit</option><option>Garden bed makeover</option><option>New plants and mulch</option><option>Sod</option><option>Lawn mowing</option><option>Other</option></select>
+      <button class="btn" type="submit">Get a free quote</button>
+      <p class="sent" role="status">This is a design preview, so nothing was sent. On the live site this goes straight to your phone.</p>
+    </form>
+  </div>
+</section>
+
+<section class="year" id="year">
+  <div class="wrap">
+    <header><h2>Your yard, every season</h2><p>Plant in spring, build in summer, cut back and mulch in fall.</p></header>
+    <div class="grid">
+      <div class="stage" aria-hidden="true"><img src="img/m35.jpg" alt=""><img src="img/m12.jpg" alt=""><img src="img/m20.jpg" alt=""><img src="img/m27.jpg" alt=""><span class="season" id="seasonName">Spring</span></div>
+      <div class="chapters"><article class="chapter" data-season="Spring"><figure class="ch-img"><img src="img/m35.jpg" alt="" loading="lazy"><span>Spring</span></figure><span class="when">March to May</span><h3>New beds</h3><p>Fresh plants, edging and mulch.</p></article><article class="chapter" data-season="Summer"><figure class="ch-img"><img src="img/m12.jpg" alt="" loading="lazy"><span>Summer</span></figure><span class="when">June to August</span><h3>Patios</h3><p>Pavers and gravel for evenings outside.</p></article><article class="chapter" data-season="Fall"><figure class="ch-img"><img src="img/m20.jpg" alt="" loading="lazy"><span>Fall</span></figure><span class="when">September to November</span><h3>Fire pits</h3><p>A place to gather when it cools down.</p></article><article class="chapter" data-season="Winter"><figure class="ch-img"><img src="img/m27.jpg" alt="" loading="lazy"><span>Winter</span></figure><span class="when">December to February</span><h3>Plans</h3><p>Design the space before the spring rush.</p></article></div>
+    </div>
+  </div>
+</section>
+
+
+
+<section class="gets">
+  <div class="wrap">
+    <header><h2>Sound familiar?</h2></header>
+    <div class="pairs"><div class="pair"><q>Our flower beds are overgrown.</q><p>We clear them out, then add new plants, rock edging and mulch.</p><img src="img/m23.jpg" alt="Front walkway with new shrubs and mulch beds" loading="lazy"></div><div class="pair"><q>The backyard slope is wasted space.</q><p>Retaining walls and steps turn it into a patio.</p><img src="img/m24.jpg" alt="Retaining wall beside a gravel patio with chairs" loading="lazy"></div><div class="pair"><q>We want somewhere to sit outside.</q><p>Paver patios, fire pits and pergolas.</p><img src="img/m15.jpg" alt="Paver patio along the back of a house" loading="lazy"></div></div>
+  </div>
+</section>
+
+<section class="trust" id="reviews">
+  <div class="wrap">
+    <div class="grid">
+      <div class="photo"><img src="img/m33.jpg" alt="Block retaining wall with steps"></div>
+      <div class="story">
+        <h2>Founder Zack McDonald</h2>
+        <p>Zack McDonald founded Southern Dream Landscaping and is still its head designer.</p><p>He combines artistic flair with horticultural knowledge, and reviewers say he helps them picture the space before work starts.</p><p>Southern Dream is licensed and insured, and reviewers mention coming back for a second project.</p>
+        <div class="badges"><span>5.0 on Google</span><span>83 reviews</span><span>Licensed and insured</span><span>Free quotes</span></div>
+      </div>
+    </div>
+    <div class="reviews"><figure class="review"><div class="stars" aria-label="5 stars">★★★★★</div><p>Zack and his crew did a fantastic job cleaning out our front flower beds after years of neglect.</p><cite>Heather Callison, Google review</cite></figure><figure class="review"><div class="stars" aria-label="5 stars">★★★★★</div><p>He was able to recommend new plants for us, as well as complete the physical labor. The house looks the best it has since we moved in!</p><cite>Celia Fuller, Google review</cite></figure><figure class="review"><div class="stars" aria-label="5 stars">★★★★★</div><p>Zack was very responsive to all of our inquiries, and he helped us envision what we were wanting for our space.</p><cite>Lauren Vance, Google review</cite></figure><figure class="review"><div class="stars" aria-label="5 stars">★★★★★</div><p>This is the 2nd project I have used this company for and will continue to use going forward.</p><cite>James Dwyer, Google review</cite></figure></div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2>From first call to finished yard</h2>
+    <ol><li><h3>Describe your project</h3><p>Fill out the form or call us.</p></li><li><h3>Plan it with Zack</h3><p>He helps you choose the layout and plants.</p></li><li><h3>We build it</h3><p>The crew installs and cleans up.</p></li></ol>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <header><h2>Recent projects</h2><a class="btn btn-line" href="#estimate">Start yours</a></header>
+    <div class="shots"><figure class="g1"><img src="img/m04.jpg" alt="Patio lighting by the pool" loading="lazy"><figcaption>Patio lighting by the pool</figcaption></figure><figure class="g2"><img src="img/m11.jpg" alt="Paver walkway" loading="lazy"><figcaption>Paver walkway</figcaption></figure><figure class="g3"><img src="img/m08.jpg" alt="Paver path and plantings" loading="lazy"><figcaption>Paver path and plantings</figcaption></figure><figure class="g4"><img src="img/m32.jpg" alt="Raised garden beds" loading="lazy"><figcaption>Raised garden beds</figcaption></figure><figure class="g5"><img src="img/m02.jpg" alt="Curved walkway and beds" loading="lazy"><figcaption>Curved walkway and beds</figcaption></figure><figure class="g6"><img src="img/m36.jpg" alt="Fresh lawn" loading="lazy"><figcaption>Fresh lawn</figcaption></figure></div>
+  </div>
+</section>
+
+<section class="areas" id="areas">
+  <div class="wrap"><div class="grid">
+    <div><h2>Where we work</h2><p style="margin-top:16px;color:var(--mute);max-width:40ch">Based in Murfreesboro, TN.</p></div>
+    <ul><li>Murfreesboro</li></ul>
+  </div></div>
+</section>
+
+<section class="faq">
+  <div class="wrap"><div class="grid">
+    <h2>Questions homeowners ask</h2>
+    <div><details><summary>Do you build patios and retaining walls?</summary><p>Yes, along with fire pits and garden beds.</p></details><details><summary>Can you fix overgrown flower beds?</summary><p>Yes. We clear them out and add new plants, edging and mulch.</p></details><details><summary>Do you mow lawns?</summary><p>Yes, we offer regular lawn mowing too.</p></details><details><summary>Are you licensed and insured?</summary><p>Yes.</p></details></div>
+  </div></div>
+</section>
+
+<section class="now">
+  <img src="img/m10.jpg" alt="">
+  <div class="wrap">
+    <h2>Plan your spring project now</h2>
+    <p>Book your consultation before the spring rush.</p>
+    <div class="ctas"><a class="btn btn-sand" href="#estimate">Get a free quote</a><a class="btn btn-line" href="tel:+16156309056">Call (615) 630-9056</a></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>Southern Dream Landscaping · Murfreesboro, TN</span><span>Website concept by Ömer Fatih Kerbalı</span></div></footer>
+<div class="callbar"><a class="btn btn-sand" href="tel:+16156309056">Call now</a><a class="btn btn-line" href="#estimate">Get a free quote</a></div>
+
+<script>
+(()=>{const imgs=[...document.querySelectorAll('.stage img')],chs=[...document.querySelectorAll('.chapter')],name=document.getElementById('seasonName');
+ if(!imgs.length)return;const show=i=>{imgs.forEach((m,k)=>m.classList.toggle('on',k===i));chs.forEach((c,k)=>c.classList.toggle('on',k===i));name.textContent=chs[i].dataset.season};
+ show(0);const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(chs.indexOf(e.target))}),{rootMargin:'-45% 0px -45% 0px'});chs.forEach(c=>io.observe(c))})();
+document.querySelectorAll('.compare input').forEach(r=>{const set=()=>r.parentElement.style.setProperty('--x',r.value+'%');r.addEventListener('input',set);set()});
+</script>
+</body>
+</html>
